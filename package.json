@@ -1,0 +1,10 @@
+{
+  "name": "gold-rush-netlify",
+  "private": true,
+  "scripts": {
+    "build": "node netlify/build.mjs"
+  },
+  "dependencies": {
+    "http-proxy-3": "2.0.2"
+  }
+}

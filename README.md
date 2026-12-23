@@ -18,6 +18,17 @@ docker compose up -d --build
 - **การเล่น** เลือกขุดช่องขอบทอง อ่าน ⚠ และสำรวจอุโมงค์เพื่อหา ◆ ขนแร่จากรถเข้าคลัง ขายแล้วอัปเกรดเพื่อลงลึกขึ้น รอบสุดท้ายรีบขายหรืออย่างน้อยเก็บเข้าคลัง ดู [กติกาเต็ม](docs/GAME_RULES.md)
 - **กลับเข้าเกม** รีโหลดแท็บเดิมเพื่อเชื่อมใหม่ด้วย sessionStorage การปิดแท็บหรือลบข้อมูลอาจทำให้เสียสิทธิ์ในที่นั่ง รหัสห้องใช้กู้ที่นั่งไม่ได้ การเชื่อมด้วยสิทธิ์เดียวกันครั้งล่าสุดแทนที่ครั้งก่อน
 
+## Deploy อัตโนมัติจาก GitHub ไป Netlify
+
+1. ใน Netlify เลือก **Add new project → Import an existing project → GitHub** แล้วเลือก `ottowan/gold-rush` และ production branch `main`
+2. ใช้รากรีโปเป็น Base directory โดยปล่อยช่อง Base และ Package directory ว่าง ให้ Netlify อ่าน `netlify.toml` ซึ่งกำหนด `npm run build` และ publish `frontend/dist` ห้ามตั้ง base เป็น frontend เพราะต้อง build Go ด้วย
+3. ใช้บัญชีที่รองรับ [Netlify Server](https://docs.netlify.com/build/server/) แล้วกด Deploy เมื่อเชื่อมสำเร็จ การ push ไป main จะเริ่ม build อัตโนมัติ ไม่ต้องใส่ GitHub Secrets โดยปกติปล่อย PUBLIC_ORIGIN ว่างเพื่อตรวจ Host ของแต่ละ deploy
+4. ตรวจว่า build log ตรวจพบ Netlify Server แล้วเปิด `/api/health` บนโดเมนที่ deploy ต้องได้ `{"ok":true}` จากนั้นลองสร้างและเข้าห้องจากสองเบราว์เซอร์ ทดสอบซ้ำด้วย `npm run smoke` จาก frontend โดยกำหนด BASE_URL เป็น URL ไซต์
+
+สคริปต์ `netlify/build.mjs` ทดสอบ Go สร้างไบนารี Linux สำหรับ x64 และ arm64 แล้วรัน lint, tests และ build ของเว็บ ไฟล์เว็บส่งผ่าน CDN ส่วน `netlify/server/index.mjs` ทำงานบน Node 24 เปิด Go บน loopback แล้วส่งต่อ /api และ /ws ภายใน instance เดียว กำหนด scale.max = 1 เพื่อให้ทุกคนใช้ห้องชุดเดียว รัน build เองได้ด้วย `npm ci` แล้ว `npm run build` ที่รากรีโป
+
+Netlify Server ยังเป็น Early Access ต้องรองรับการรันโปรเซส Go ลูกและสิทธิ์ execute ใน /tmp ตรวจ deploy log หากเริ่มเซิร์ฟเวอร์ไม่ได้ การเชื่อมต่อ WebSocket ที่เปิดไว้ทำให้ instance ใช้เครดิตต่อเนื่อง ห้องในหน่วยความจำจะหายเมื่อเปลี่ยน instance หรือ deploy เซิร์ฟเวอร์ใหม่ ดู [ข้อจำกัดการทำงาน](https://docs.netlify.com/build/server/limits/)
+
 ## พัฒนาบนเครื่อง
 
 ใช้ Go 1.27, Node.js 24 และ npm เปิดสองเทอร์มินัลที่รากโครงการ

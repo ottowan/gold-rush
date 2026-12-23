@@ -22,7 +22,7 @@ func main() {
 	stop := make(chan struct{})
 	defer close(stop)
 	go h.Run(stop)
-	if err := h.App(os.Getenv("PUBLIC_ORIGIN")).Listen(":" + port); err != nil {
+	if err := h.App(os.Getenv("PUBLIC_ORIGIN")).Listen(os.Getenv("BIND_HOST") + ":" + port); err != nil {
 		log.Fatal(err)
 	}
 }
