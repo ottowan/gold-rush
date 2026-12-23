@@ -1,0 +1,32 @@
+{
+  "name": "deep-frontier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "lint": "eslint src",
+    "test": "vitest run src",
+    "smoke": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/kanit": "^5.2.0",
+    "@fontsource/rye": "^5.2.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59",
+    "@tailwindcss/vite": "^4.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10.17.0",
+    "prettier": "^3",
+    "tailwindcss": "^4.1",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8",
+    "vite": "^7.3",
+    "vitest": "^4"
+  }
+}

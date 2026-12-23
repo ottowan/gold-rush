@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      BOT_DELAY_MS: ${BOT_DELAY_MS:-550}
+  web:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8088}:80"
